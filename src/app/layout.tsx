@@ -35,7 +35,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('smusix-th
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
   colorScheme: "dark light",
   width: "device-width",

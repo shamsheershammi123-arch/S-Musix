@@ -20,7 +20,7 @@ function applyThemeToDocument(mode: ThemeMode) {
   root.classList.toggle("dark", mode === "dark");
   root.style.colorScheme = mode;
 
-  const metaColor = mode === "dark" ? "#09090b" : "#f8fafc";
+  const metaColor = mode === "dark" ? "#000000" : "#f8fafc";
   let meta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
   if (!meta) {
     meta = document.createElement("meta");

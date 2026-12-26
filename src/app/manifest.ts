@@ -2,15 +2,18 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: "S-Musix",
     short_name: "S-Musix",
     description:
       "Stream ad-free indie music, live internet radio, YouTube music charts, and your personal cloud audio library.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#09090b",
-    orientation: "portrait-primary",
+    display_override: ["standalone", "browser"],
+    background_color: "#000000",
+    theme_color: "#000000",
+    orientation: "any",
     icons: [
       {
         src: "/icons/icon-192.png",

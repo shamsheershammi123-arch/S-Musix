@@ -2622,10 +2622,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     };
   }, [keepScreenAwake, isPlaying]);
 
-  // Browser Media Session API (for HTML5 <audio> tracks including matched Audius streams)
+  // Browser Media Session API (keeps Android notification shade & lock-screen controls active)
   useEffect(() => {
     if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
-    if (!currentTrack || activeAudioEngine === "youtube") {
+    if (!currentTrack) {
       try {
         navigator.mediaSession.metadata = null;
         navigator.mediaSession.playbackState = "none";
@@ -2638,9 +2638,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     const artwork: MediaImage[] = [];
     if (currentTrack.thumbnailUrl) {
       artwork.push({ src: currentTrack.thumbnailUrl, sizes: "512x512" });
-    } else {
-      artwork.push({ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" });
     }
+    artwork.push(
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }
+    );
 
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
@@ -2664,8 +2666,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    safeSetHandler("play", () => togglePlayRef.current());
-    safeSetHandler("pause", () => togglePlayRef.current());
+    // Idempotent transport handlers so duplicate lock-screen/headset events never invert state
+    safeSetHandler("play", () => {
+      if (!isPlayingRef.current) togglePlayRef.current();
+    });
+    safeSetHandler("pause", () => {
+      pauseRef.current();
+    });
     safeSetHandler("previoustrack", () => prevTrackRef.current());
     safeSetHandler("nexttrack", () => nextTrackRef.current());
     safeSetHandler("stop", () => {
