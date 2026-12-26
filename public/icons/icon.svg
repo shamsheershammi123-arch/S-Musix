@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111118" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#glow)" />
+  <rect x="10" y="10" width="492" height="492" rx="102" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4" />
+  <g fill="url(#wave)">
+    <rect x="116" y="216" width="32" height="80" rx="16" />
+    <rect x="172" y="156" width="32" height="200" rx="16" />
+    <rect x="228" y="112" width="32" height="288" rx="16" />
+    <rect x="284" y="168" width="32" height="176" rx="16" />
+    <rect x="340" y="196" width="32" height="120" rx="16" />
+    <rect x="396" y="232" width="24" height="48" rx="12" />
+    <rect x="92" y="236" width="12" height="40" rx="6" opacity="0.5" />
+  </g>
+</svg>

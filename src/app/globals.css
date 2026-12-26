@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-card: rgba(241, 245, 249, 0.88);
+  --bg-card-hover: rgba(226, 232, 240, 0.92);
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
+  --range-thumb-bg: #0f172a;
+  --bg-obsidian: #f8fafc;
+  --accent-rgb: 16, 185, 129;
+  --bottom-nav-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: rgba(18, 18, 22, 0.72);
+  --bg-card: rgba(24, 24, 29, 0.56);
+  --bg-card-hover: rgba(34, 34, 42, 0.72);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+  --range-thumb-bg: #ffffff;
+  --bg-obsidian: #09090b;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Glass surfaces (semantic across Light & Dark modes) */
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+}
+
+/* =========================================================
+   Light Mode Comprehensive Surface & Contrast Overrides
+   Preserves intentionally dark media overlays (.smusix-keep-dark)
+   and solid colored accent buttons.
+   ========================================================= */
+html:not(.dark) .bg-\[\#09090b\],
+html:not(.dark) .bg-\[\#09090b\]\/80,
+html:not(.dark) .bg-\[\#09090b\]\/85 {
+  background-color: rgba(248, 250, 252, 0.92);
+}
+
+html:not(.dark) .bg-zinc-950\/75,
+html:not(.dark) .bg-zinc-950\/90 {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+html:not(.dark) .glass-panel {
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+}
+
+html:not(.dark) .glass-card {
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+}
+
+/* Neutral translucent fills used throughout cards, pills, and inputs */
+html:not(.dark) :is([class*="bg-white/["]):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  background-color: rgba(15, 23, 42, 0.055);
+}
+
+html:not(.dark) :is([class*="hover:bg-white/["]):hover:not(.smusix-keep-dark):not(.smusix-keep-dark *),
+html:not(.dark) :is(.hover\:bg-white\/10):hover:not(.smusix-keep-dark):not(.smusix-keep-dark *),
+html:not(.dark) :is(.hover\:bg-white\/15):hover:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+html:not(.dark) .bg-white\/10:not(.smusix-keep-dark):not(.smusix-keep-dark *),
+html:not(.dark) .bg-white\/15:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  background-color: rgba(15, 23, 42, 0.09);
+}
+
+/* Hairline borders */
+html:not(.dark) :is([class*="border-white/"]):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  border-color: #cbd5e1;
+}
+
+/* Rings */
+html:not(.dark) :is([class*="ring-white/"]):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  --tw-ring-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Primary/secondary/muted text inside light surfaces (skip colored buttons & dark overlays) */
+html:not(.dark)
+  :is(.text-white, .text-zinc-100, .text-zinc-200):not(.smusix-keep-dark):not(.smusix-keep-dark *):not(
+    .bg-rose-500,
+    .bg-rose-600,
+    .bg-rose-600\/90,
+    .bg-purple-600,
+    .bg-purple-600\/85,
+    .bg-indigo-500,
+    .bg-indigo-600,
+    .bg-emerald-600,
+    .bg-emerald-700,
+    .bg-black,
+    .bg-black\/70,
+    .bg-black\/75,
+    .bg-black\/80,
+    .bg-zinc-950
+  ) {
+  color: #0f172a;
+}
+
+html:not(.dark) .text-zinc-300:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #334155;
+}
+
+html:not(.dark) .text-zinc-400:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #475569;
+}
+
+html:not(.dark) .text-zinc-500:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #64748b;
+}
+
+html:not(.dark) .text-zinc-600:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #64748b;
+}
+
+/* Boost low-contrast pastel accent text in Light Mode so links/badges stay WCAG crisp */
+html:not(.dark) :is(.text-emerald-300, .text-emerald-400):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #047857;
+}
+html:not(.dark) :is(.text-indigo-300, .text-indigo-400):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #4338ca;
+}
+html:not(.dark) :is(.text-cyan-300, .text-cyan-400):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #0e7490;
+}
+html:not(.dark) :is(.text-rose-300, .text-rose-400):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #be123c;
+}
+html:not(.dark) :is(.text-amber-300, .text-amber-200):not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #b45309;
+}
+html:not(.dark) .text-fuchsia-400:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #a21caf;
+}
+
+/* Invert solid white CTA / Play buttons on Light Mode for high contrast */
+html:not(.dark) button.bg-white:not(.smusix-keep-dark):not(.smusix-keep-dark *),
+html:not(.dark) a.bg-white:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+html:not(.dark) button.bg-white:hover:not(.smusix-keep-dark):not(.smusix-keep-dark *),
+html:not(.dark) a.bg-white:hover:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  background-color: #1e293b;
+}
+
+/* Keep switch thumbs crisp white */
+html:not(.dark) span.bg-white {
+  background-color: #ffffff;
+}
+
+/* Inputs & placeholders in Light Mode */
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #64748b;
+}
+
+/* Keep scroll thumbnail artwork wrappers dark */
+html:not(.dark) .bg-zinc-900:not(main):not(section):not(form) {
+  background-color: #e2e8f0;
+}
+
+/* Subtle light-mode hover text contrast */
+html:not(.dark) :is(.hover\:text-white):hover:not(.smusix-keep-dark):not(.smusix-keep-dark *) {
+  color: #0f172a;
+}
+
+/* Hide scrollbars on horizontal filter chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Interactive seek & volume sliders */
+input[type="range"].smusix-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].smusix-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+input[type="range"].smusix-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--range-thumb-bg);
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+input[type="range"].smusix-range:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+input[type="range"].smusix-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--range-thumb-bg);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Equalizer animation for actively playing rows */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar-1 {
+  animation: eq-bar 0.72s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.56s ease-in-out 0.15s infinite;
+}
+.eq-bar-3 {
+  animation: eq-bar 0.68s ease-in-out 0.28s infinite;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out forwards;
+}
+
+@keyframes float-up-reaction {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.75);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-185px) scale(0.95);
+  }
+}
+.animate-float-reaction {
+  animation: float-up-reaction 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
